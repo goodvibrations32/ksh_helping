@@ -32,14 +32,14 @@ base_folder="/home/gv32/work/site/website"
 log_file="git.log"
 
 pull_the_stuff(){
-	$base_folder
+	cd $base_folder
     	exec 3> $log_file
     	print -u3 "$(date)"
     	/usr/local/bin/git fetch
     	fetch_and_record_files=$(/usr/local/bin/git diff --name-only ..origin)
     
     	if [ "$fetch_and_record_files" -eq 0 ]; then
-		git_output="No files need to be updated"
+		print -u3 "No files need to be updated"
     	else
 		print -u3 "Pulling files from the repo..."
 		git_output=$(/usr/local/bin/git pull -v   2>&1)
@@ -50,7 +50,8 @@ pull_the_stuff(){
 		exit
      	fi
 
-    	print -u3 $fetch_and_record_files
+    	# print -u3 $fetch_and_record_files
+    	# print -u3 $git_output
     	exec 3>&-
     
     	cd ~/
